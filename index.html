@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matafuego El Viejo – Matafuegos & Seguridad</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --fire: #FF3D00;
+    --fire2: #FF6D00;
+    --dark: #0D0D0D;
+    --dark2: #1A1A1A;
+    --dark3: #242424;
+    --card: #1C1C1C;
+    --border: #2E2E2E;
+    --text: #F0EDE8;
+    --muted: #888;
+    --green: #00E676;
+    --gold: #FFD600;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--dark);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* NOISE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: .35;
+  }
+
+  /* HEADER */
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 32px;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    background: rgba(13,13,13,.92);
+    backdrop-filter: blur(12px);
+    z-index: 100;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 2px;
+    color: var(--fire);
+  }
+
+  .logo-icon {
+    font-size: 28px;
+    animation: flicker 2.5s ease-in-out infinite;
+  }
+
+  @keyframes flicker {
+    0%, 90%, 100% { opacity: 1; transform: scale(1); }
+    92% { opacity: .7; transform: scale(.95); }
+    95% { opacity: 1; transform: scale(1.05); }
+    97% { opacity: .8; transform: scale(.98); }
+  }
+
+  .header-badge {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(0,230,118,.1);
+    border: 1px solid rgba(0,230,118,.3);
+    border-radius: 99px;
+    padding: 6px 14px;
+    font-size: 12px;
+    color: var(--green);
+    font-weight: 500;
+  }
+
+  .dot {
+    width: 7px; height: 7px;
+    background: var(--green);
+    border-radius: 50%;
+    animation: pulse 1.5s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(0,230,118,.4); }
+    50% { box-shadow: 0 0 0 5px rgba(0,230,118,0); }
+  }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    padding: 70px 32px 50px;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 40% at 50% 0%, rgba(255,61,0,.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-tag {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--fire);
+    border: 1px solid rgba(255,61,0,.3);
+    padding: 5px 14px;
+    border-radius: 3px;
+    margin-bottom: 24px;
+  }
+
+  h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(52px, 9vw, 100px);
+    line-height: .95;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+  }
+
+  h1 span { color: var(--fire); }
+
+  .hero-sub {
+    font-size: 16px;
+    color: var(--muted);
+    max-width: 480px;
+    margin: 0 auto 40px;
+    line-height: 1.6;
+  }
+
+  .hero-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 48px;
+  }
+
+  .pill {
+    background: var(--dark3);
+    border: 1px solid var(--border);
+    border-radius: 99px;
+    padding: 8px 18px;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .pill .em { font-size: 15px; }
+
+  /* LOCATION CARD */
+  .location-card {
+    max-width: 680px;
+    margin: 0 auto 64px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  .map-placeholder {
+    height: 180px;
+    background: linear-gradient(135deg, #111 0%, #1a1a1a 100%);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .map-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,61,0,.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,61,0,.07) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+
+  .map-pin {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+  }
+
+  .pin-icon {
+    font-size: 42px;
+    filter: drop-shadow(0 0 20px rgba(255,61,0,.6));
+    animation: bounce 2s ease-in-out infinite;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  .map-pin p {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--fire);
+    letter-spacing: 2px;
+    margin-top: 6px;
+  }
+
+  .map-rings {
+    position: absolute;
+    width: 100px; height: 100px;
+    border: 1px solid rgba(255,61,0,.2);
+    border-radius: 50%;
+    animation: ring 2.5s ease-out infinite;
+  }
+
+  .map-rings:nth-child(2) { animation-delay: .8s; }
+  .map-rings:nth-child(3) { animation-delay: 1.6s; }
+
+  @keyframes ring {
+    0% { transform: scale(.5); opacity: .8; }
+    100% { transform: scale(2.5); opacity: 0; }
+  }
+
+  .location-info {
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .location-text h3 {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 3px;
+  }
+
+  .location-text p {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .delivery-badge {
+    background: linear-gradient(135deg, rgba(255,61,0,.15), rgba(255,109,0,.1));
+    border: 1px solid rgba(255,61,0,.3);
+    border-radius: 10px;
+    padding: 10px 16px;
+    text-align: center;
+  }
+
+  .delivery-badge .big { font-size: 22px; }
+  .delivery-badge p { font-size: 11px; color: var(--fire); font-weight: 600; letter-spacing: 1px; }
+
+  /* SECTION */
+  .section {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 24px 64px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 28px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 16px;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    letter-spacing: 1px;
+  }
+
+  .section-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 2px;
+  }
+
+  /* PRODUCTS GRID */
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+
+  .product-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+    cursor: pointer;
+    transition: all .25s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .product-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 0%, rgba(255,61,0,.08), transparent 60%);
+    opacity: 0;
+    transition: opacity .3s;
+  }
+
+  .product-card:hover { border-color: rgba(255,61,0,.5); transform: translateY(-3px); }
+  .product-card:hover::before { opacity: 1; }
+
+  .product-card.selected {
+    border-color: var(--fire);
+    background: rgba(255,61,0,.08);
+  }
+
+  .product-card.selected::before { opacity: 1; }
+
+  .product-icon { font-size: 38px; margin-bottom: 12px; display: block; }
+
+  .product-name {
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 4px;
+  }
+
+  .product-type {
+    font-size: 11px;
+    color: var(--muted);
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+  }
+
+  .product-price {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 26px;
+    color: var(--fire);
+    letter-spacing: 1px;
+  }
+
+  .product-price span { font-family: 'DM Sans', sans-serif; font-size: 13px; color: var(--muted); }
+
+  .qty-control {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 14px;
+  }
+
+  .qty-btn {
+    width: 28px; height: 28px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--dark3);
+    color: var(--text);
+    font-size: 16px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: all .2s;
+  }
+
+  .qty-btn:hover { border-color: var(--fire); color: var(--fire); }
+
+  .qty-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 15px;
+    min-width: 20px;
+    text-align: center;
+  }
+
+  .check-mark {
+    position: absolute;
+    top: 12px; right: 12px;
+    width: 22px; height: 22px;
+    background: var(--fire);
+    border-radius: 50%;
+    display: none;
+    align-items: center; justify-content: center;
+    font-size: 12px;
+  }
+
+  .product-card.selected .check-mark { display: flex; }
+
+  /* SERVICES */
+  .services-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  .service-item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    cursor: pointer;
+    transition: all .2s;
+  }
+
+  .service-item:hover, .service-item.selected {
+    border-color: rgba(255,61,0,.4);
+    background: rgba(255,61,0,.05);
+  }
+
+  .service-em { font-size: 28px; flex-shrink: 0; }
+
+  .service-name { font-weight: 600; font-size: 14px; margin-bottom: 3px; }
+  .service-desc { font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+  /* PAYMENT */
+  .payment-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 12px;
+  }
+
+  .payment-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    text-align: center;
+    cursor: pointer;
+    transition: all .2s;
+  }
+
+  .payment-card:hover, .payment-card.selected {
+    border-color: var(--gold);
+    background: rgba(255,214,0,.05);
+  }
+
+  .payment-icon { font-size: 28px; margin-bottom: 8px; }
+  .payment-name { font-size: 13px; font-weight: 500; }
+  .payment-sub { font-size: 11px; color: var(--muted); margin-top: 3px; }
+
+  /* QUOTE FORM */
+  .quote-form {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 32px;
+    margin-bottom: 24px;
+  }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+  .form-row.full { grid-template-columns: 1fr; }
+
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+
+  label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-family: 'DM Mono', monospace;
+  }
+
+  input, select, textarea {
+    background: var(--dark3);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    transition: border-color .2s;
+    outline: none;
+  }
+
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--fire);
+    box-shadow: 0 0 0 3px rgba(255,61,0,.1);
+  }
+
+  select option { background: var(--dark2); }
+  textarea { resize: vertical; min-height: 90px; }
+
+  /* SUMMARY PANEL */
+  .summary-panel {
+    background: linear-gradient(135deg, rgba(255,61,0,.12), rgba(255,109,0,.06));
+    border: 1px solid rgba(255,61,0,.25);
+    border-radius: 14px;
+    padding: 24px;
+    margin-bottom: 24px;
+  }
+
+  .summary-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 1px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .summary-items { list-style: none; }
+
+  .summary-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255,61,0,.1);
+    font-size: 14px;
+  }
+
+  .summary-item:last-child { border-bottom: none; }
+
+  .summary-item .label { color: var(--muted); }
+  .summary-item .val { font-weight: 500; }
+  .summary-item.total .label { font-size: 16px; font-weight: 600; color: var(--text); }
+  .summary-item.total .val { font-family: 'Bebas Neue', sans-serif; font-size: 28px; color: var(--fire); letter-spacing: 1px; }
+
+  /* CTA BUTTON */
+  .cta-btn {
+    width: 100%;
+    padding: 18px;
+    background: var(--fire);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: all .2s;
+  }
+
+  .cta-btn::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,.15), transparent);
+    transition: left .4s;
+  }
+
+  .cta-btn:hover { background: #FF5722; transform: translateY(-1px); box-shadow: 0 8px 25px rgba(255,61,0,.35); }
+  .cta-btn:hover::before { left: 100%; }
+  .cta-btn:active { transform: translateY(0); }
+
+  /* SUCCESS MODAL */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.8);
+    backdrop-filter: blur(8px);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .modal-overlay.active { display: flex; }
+
+  .modal {
+    background: var(--dark2);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 48px 40px;
+    text-align: center;
+    max-width: 440px;
+    width: 90%;
+    animation: modalIn .4s cubic-bezier(.34,1.56,.64,1);
+  }
+
+  @keyframes modalIn {
+    from { transform: scale(.7); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  .modal-icon { font-size: 64px; margin-bottom: 20px; display: block; }
+
+  .modal h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    letter-spacing: 2px;
+    color: var(--green);
+    margin-bottom: 12px;
+  }
+
+  .modal p { font-size: 14px; color: var(--muted); line-height: 1.6; margin-bottom: 24px; }
+
+  .modal-close {
+    background: var(--dark3);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 12px 32px;
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all .2s;
+  }
+
+  .modal-close:hover { border-color: var(--fire); color: var(--fire); }
+
+  /* WHATSAPP FLOATING */
+  .wa-float {
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+    z-index: 150;
+    background: #25D366;
+    color: white;
+    border: none;
+    border-radius: 99px;
+    padding: 14px 22px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(37,211,102,.35);
+    transition: all .25s;
+    animation: waggle 4s ease-in-out infinite;
+  }
+
+  @keyframes waggle {
+    0%, 90%, 100% { transform: rotate(0deg); }
+    92% { transform: rotate(-5deg); }
+    95% { transform: rotate(5deg); }
+    97% { transform: rotate(-3deg); }
+  }
+
+  .wa-float:hover { transform: scale(1.05); box-shadow: 0 6px 28px rgba(37,211,102,.45); }
+
+  .wa-icon { font-size: 20px; }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 32px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 1px;
+  }
+
+  footer a { color: var(--fire); text-decoration: none; }
+
+  /* DIVIDER */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+    margin: 0 0 48px;
+  }
+
+  /* TABS */
+  .delivery-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 48px;
+  }
+
+  .info-tile {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 16px;
+    text-align: center;
+  }
+
+  .info-tile .icon { font-size: 30px; margin-bottom: 10px; }
+  .info-tile h4 { font-size: 14px; font-weight: 600; margin-bottom: 5px; }
+  .info-tile p { font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+  @media (max-width: 640px) {
+    header { padding: 16px 18px; }
+    .logo { font-size: 22px; }
+    .hero { padding: 48px 18px 36px; }
+    .section { padding: 0 16px 48px; }
+    .form-row { grid-template-columns: 1fr; }
+    .services-grid { grid-template-columns: 1fr; }
+    .delivery-info { grid-template-columns: 1fr; }
+    .quote-form { padding: 20px 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">
+    <span class="logo-icon">🔥</span>
+    MATAFUEGOS EL VIEJO
+  </div>
+  <div class="header-badge">
+    <div class="dot"></div>
+    SERVICIO ACTIVO 24/7
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-tag">🛡️ Protección profesional contra incendios</div>
+  <h1>MATAFUEGOS<br><span>& SEGURIDAD</span></h1>
+  <p class="hero-sub">Venta, recarga y mantenimiento de equipos contra incendios en Gobernador Virasoro, Corrientes. Pedí tu presupuesto — <strong>enviamos a domicilio dentro de la ciudad</strong>, no hace falta que vengas.</p>
+
+  <div class="hero-pills">
+    <div class="pill"><span class="em">🚚</span> Envíos GRATIS en Virasoro</div>
+    <div class="pill"><span class="em">✅</span> Con garantía</div>
+    <div class="pill"><span class="em">⭐</span> 8 años en la zona</div>
+    <div class="pill"><span class="em">🔧</span> Control de válvula y manómetro</div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<div class="section">
+  <div class="location-card">
+    <div class="map-placeholder">
+      <div class="map-grid"></div>
+      <div class="map-rings"></div>
+      <div class="map-rings"></div>
+      <div class="map-rings"></div>
+      <div class="map-pin">
+        <div class="pin-icon">📍</div>
+        <p>NUESTRA UBICACIÓN</p>
+      </div>
+    </div>
+    <div class="location-info">
+      <div class="location-text">
+        <h3>AV. SAN MARTÍN Y PRIMERA JUNTA</h3>
+        <p>📞 375 659-0504 · Lun–Vie 8–12 h y 16–20 h · Delivery solo en Gob. Virasoro</p>
+      </div>
+      <div class="delivery-badge">
+        <div class="big">🚚</div>
+        <p>DELIVERY<br>DISPONIBLE</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- INFO TILES -->
+  <div class="delivery-info">
+    <div class="info-tile">
+      <div class="icon">🚚</div>
+      <h4>Envío GRATIS</h4>
+      <p>Sin costo de envío dentro de Gobernador Virasoro, Corrientes</p>
+    </div>
+    <div class="info-tile">
+      <div class="icon">⭐</div>
+      <h4>8 años en la zona</h4>
+      <p>Conocemos las necesidades de Virasoro y la región</p>
+    </div>
+    <div class="info-tile">
+      <div class="icon">🔧</div>
+      <h4>Control garantizado</h4>
+      <p>Revisamos válvula y manómetro antes de entregar cada equipo</p>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- PRODUCTS -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-title">01 — ELEGÍ TU EQUIPO</div>
+    <div class="section-num">SELECCIONÁ UNO O VARIOS</div>
+  </div>
+
+  <!-- MATAFUEGOS NUEVOS -->
+  <div style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:2px;color:var(--fire);margin-bottom:14px;">🧯 MATAFUEGOS NUEVOS — CON GARANTÍA</div>
+  <div class="products-grid" id="productsGrid">
+    <div class="product-card" data-id="1" data-price="50000" onclick="toggleProduct(this)">
+      <div class="check-mark">✓</div>
+      <span class="product-icon">🧯</span>
+      <div class="product-name">Polvo ABC 1 kg</div>
+      <div class="product-type">USO DOMÉSTICO · CON GARANTÍA</div>
+      <div class="product-price">$50.000 <span>c/u</span></div>
+      <div class="qty-control">
+        <button class="qty-btn" onclick="changeQty(event, this, -1)">−</button>
+        <span class="qty-num">1</span>
+        <button class="qty-btn" onclick="changeQty(event, this, 1)">+</button>
+      </div>
+    </div>
+
+    <div class="product-card" data-id="2" data-price="110000" onclick="toggleProduct(this)">
+      <div class="check-mark">✓</div>
+      <span class="product-icon">🧯</span>
+      <div class="product-name">Polvo ABC 2,5 kg</div>
+      <div class="product-type">USO COMERCIAL · CON GARANTÍA</div>
+      <div class="product-price">$110.000 <span>c/u</span></div>
+      <div class="qty-control">
+        <button class="qty-btn" onclick="changeQty(event, this, -1)">−</button>
+        <span class="qty-num">1</span>
+        <button class="qty-btn" onclick="changeQty(event, this, 1)">+</button>
+      </div>
+    </div>
+
+    <div class="product-card" data-id="3" data-price="150000" onclick="toggleProduct(this)">
+      <div class="check-mark">✓</div>
+      <span class="product-icon">🧯</span>
+      <div class="product-name">Polvo ABC 5 kg</div>
+      <div class="product-type">USO INDUSTRIAL · CON GARANTÍA</div>
+      <div class="product-price">$150.000 <span>c/u</span></div>
+      <div class="qty-control">
+        <button class="qty-btn" onclick="changeQty(event, this, -1)">−</button>
+        <span class="qty-num">1</span>
+        <button class="qty-btn" onclick="changeQty(event, this, 1)">+</button>
+      </div>
+    </div>
+
+    <div class="product-card" data-id="4" data-price="220000" onclick="toggleProduct(this)">
+      <div class="check-mark">✓</div>
+      <span class="product-icon">🧯</span>
+      <div class="product-name">Polvo ABC 10 kg</div>
+      <div class="product-type">USO INDUSTRIAL · CON GARANTÍA</div>
+      <div class="product-price">$220.000 <span>c/u</span></div>
+      <div class="qty-control">
+        <button class="qty-btn" onclick="changeQty(event, this, -1)">−</button>
+        <span class="qty-num">1</span>
+        <button class="qty-btn" onclick="changeQty(event, this, 1)">+</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RECARGAS -->
+  <div style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:2px;color:var(--fire);margin:28px 0 14px;">🔄 RECARGAS — SE CONTROLA VÁLVULA Y MANÓMETRO ANTES DE RETIRAR</div>
+  <div class="products-grid">
+    <div class="product-card" data-id="5" data-price="20000" onclick="toggleProduct(this)">
+      <div class="check-mark">✓</div>
+      <span class="product-icon">🔄</span>
+      <div class="product-name">Recarga 1 kg</div>
+      <div class="product-type">CONTROL DE VÁLVULA Y MANÓMETRO</div>
+      <div class="product-price">$20.000 <span>c/u</span></div>
+      <div class="qty-control">
+        <button class="qty-btn" onclick="changeQty(event, this, -1)">−</button>
+        <span class="qty-num">1</span>
+        <button class="qty-btn" onclick="changeQty(event, this, 1)">+</button>
+      </div>
+    </div>
+
+    <div class="product-card" data-id="6" data-price="30000" onclick="toggleProduct(this)">
+      <div class="check-mark">✓</div>
+      <span class="product-icon">🔄</span>
+      <div class="product-name">Recarga 2,5 kg</div>
+      <div class="product-type">CONTROL DE VÁLVULA Y MANÓMETRO</div>
+      <div class="product-price">$30.000 <span>c/u</span></div>
+      <div class="qty-control">
+        <button class="qty-btn" onclick="changeQty(event, this, -1)">−</button>
+        <span class="qty-num">1</span>
+        <button class="qty-btn" onclick="changeQty(event, this, 1)">+</button>
+      </div>
+    </div>
+
+    <div class="product-card" data-id="7" data-price="35000" onclick="toggleProduct(this)">
+      <div class="check-mark">✓</div>
+      <span class="product-icon">🔄</span>
+      <div class="product-name">Recarga 5 kg</div>
+      <div class="product-type">CONTROL DE VÁLVULA Y MANÓMETRO</div>
+      <div class="product-price">$35.000 <span>c/u</span></div>
+      <div class="qty-control">
+        <button class="qty-btn" onclick="changeQty(event, this, -1)">−</button>
+        <span class="qty-num">1</span>
+        <button class="qty-btn" onclick="changeQty(event, this, 1)">+</button>
+      </div>
+    </div>
+
+    <div class="product-card" data-id="8" data-price="40000" onclick="toggleProduct(this)">
+      <div class="check-mark">✓</div>
+      <span class="product-icon">🔄</span>
+      <div class="product-name">Recarga 10 kg</div>
+      <div class="product-type">CONTROL DE VÁLVULA Y MANÓMETRO</div>
+      <div class="product-price">$40.000 <span>c/u</span></div>
+      <div class="qty-control">
+        <button class="qty-btn" onclick="changeQty(event, this, -1)">−</button>
+        <span class="qty-num">1</span>
+        <button class="qty-btn" onclick="changeQty(event, this, 1)">+</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- AVISO CONTROL -->
+  <div style="background:rgba(255,214,0,.06);border:1px solid rgba(255,214,0,.25);border-radius:12px;padding:16px 20px;margin-top:20px;font-size:13px;line-height:1.6;color:#ccc;">
+    ⚠️ <strong style="color:var(--gold)">Importante sobre recargas:</strong> Antes de entregar, se controla el estado del equipo. Si se detectan problemas en la <strong>válvula</strong> o el <strong>manómetro</strong>, el precio puede variar. Te avisamos antes de proceder.
+  </div>
+
+  <!-- MENSAJE IMPORTANTE RECARGA VS CARGA -->
+  <div style="background:rgba(255,61,0,.08);border:2px solid rgba(255,61,0,.4);border-radius:12px;padding:20px 24px;margin-top:16px;">
+    <div style="font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:2px;color:var(--fire);margin-bottom:14px;">📢 MENSAJE IMPORTANTE</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+      <div style="background:rgba(0,0,0,.3);border:1px solid rgba(255,61,0,.2);border-radius:10px;padding:14px;text-align:center;">
+        <div style="font-size:22px;margin-bottom:6px;">🔄</div>
+        <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;color:var(--muted);margin-bottom:4px;">RECARGA</div>
+        <div style="font-size:13px;font-weight:600;margin-bottom:6px;">Tu matafuego tiene carga<br>y necesita ser recargado</div>
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--fire);">$20.000 <span style="font-family:'DM Sans',sans-serif;font-size:12px;color:var(--muted);">x 1 kg</span></div>
+      </div>
+      <div style="background:rgba(0,0,0,.3);border:1px solid rgba(255,214,0,.2);border-radius:10px;padding:14px;text-align:center;">
+        <div style="font-size:22px;margin-bottom:6px;">🧯</div>
+        <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;color:var(--muted);margin-bottom:4px;">CARGA</div>
+        <div style="font-size:13px;font-weight:600;margin-bottom:6px;">Tu matafuego está vacío<br>y necesita carga completa</div>
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--gold);">$28.000 <span style="font-family:'DM Sans',sans-serif;font-size:12px;color:var(--muted);">x 1 kg</span></div>
+      </div>
+    </div>
+    <div style="margin-top:12px;font-size:12px;color:var(--muted);text-align:center;">
+      ⚠️ El precio varía según el estado del equipo al momento de la revisión
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- SERVICES -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-title">02 — TIPO DE ENTREGA</div>
+    <div class="section-num">ELEGÍ UNA OPCIÓN</div>
+  </div>
+
+  <div class="services-grid" id="deliveryGrid">
+    <div class="service-item selected" data-service="delivery" onclick="selectService(this)">
+      <span class="service-em">🚚</span>
+      <div>
+        <div class="service-name">Delivery a domicilio</div>
+        <div class="service-desc">Envío <strong>GRATIS</strong> dentro de Gobernador Virasoro, Corrientes. No hace falta que vengas.</div>
+      </div>
+    </div>
+    <div class="service-item" data-service="retiro" onclick="selectService(this)">
+      <span class="service-em">🏪</span>
+      <div>
+        <div class="service-name">Retiro en local</div>
+        <div class="service-desc">Av. San Martín 1519 casi Primera Junta, Gob. Virasoro. Lunes a Viernes 8–12 h y 16–20 h.</div>
+      </div>
+    </div>
+    <div class="service-item" data-service="tecnico" onclick="selectService(this)">
+      <span class="service-em">🔧</span>
+      <div>
+        <div class="service-name">Servicio técnico a domicilio</div>
+        <div class="service-desc">Un técnico habilitado va a tu ubicación para recarga, revisión o certificación.</div>
+      </div>
+    </div>
+    <div class="service-item" data-service="empresa" onclick="selectService(this)">
+      <span class="service-em">🏭</span>
+      <div>
+        <div class="service-name">Plan empresa / edificio</div>
+        <div class="service-desc">Mantenimiento periódico programado para empresas, consorcios y espacios comerciales.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- PAYMENTS -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-title">03 — MEDIOS DE PAGO</div>
+    <div class="section-num">SELECCIONÁ TU PREFERIDO</div>
+  </div>
+
+  <div class="payment-grid" id="paymentGrid">
+    <div class="payment-card selected" onclick="selectPayment(this)">
+      <div class="payment-icon">💵</div>
+      <div class="payment-name">Efectivo</div>
+      <div class="payment-sub">Sin recargo</div>
+    </div>
+    <div class="payment-card" onclick="selectPayment(this)">
+      <div class="payment-icon">💳</div>
+      <div class="payment-name">Débito</div>
+      <div class="payment-sub">Sin recargo</div>
+    </div>
+    <div class="payment-card" onclick="selectPayment(this)">
+      <div class="payment-icon">💳</div>
+      <div class="payment-name">Crédito</div>
+      <div class="payment-sub">Sin recargo</div>
+    </div>
+    <div class="payment-card" onclick="selectPayment(this)">
+      <div class="payment-icon">📱</div>
+      <div class="payment-name">Transferencia</div>
+      <div class="payment-sub">5% de descuento</div>
+    </div>
+    <div class="payment-card" onclick="selectPayment(this)">
+      <div class="payment-icon">📲</div>
+      <div class="payment-name">Mercado Pago</div>
+      <div class="payment-sub">Sin recargo</div>
+    </div>
+  </div>
+
+  <!-- FACTURA C -->
+  <div style="background:rgba(0,230,118,.06);border:1px solid rgba(0,230,118,.25);border-radius:12px;padding:16px 22px;margin-top:18px;display:flex;align-items:center;gap:16px;">
+    <div style="font-size:32px;">🧾</div>
+    <div>
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:2px;color:var(--green);">FACTURA C — ÚNICAMENTE</div>
+      <div style="font-size:13px;color:var(--muted);margin-top:3px;">Emitimos únicamente Factura C. Si necesitás otro tipo de comprobante, consultanos antes de hacer el pedido.</div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- QUOTE FORM -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-title">04 — TUS DATOS</div>
+    <div class="section-num">PARA ENVIARTE EL PRESUPUESTO</div>
+  </div>
+
+  <div class="quote-form">
+    <div class="form-row">
+      <div class="form-group">
+        <label>Nombre y apellido</label>
+        <input type="text" id="nombre" placeholder="Ej: María González">
+      </div>
+      <div class="form-group">
+        <label>Teléfono / WhatsApp</label>
+        <input type="tel" id="telefono" placeholder="Ej: 011 1534-5678">
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="email" placeholder="tu@email.com">
+      </div>
+      <div class="form-group">
+        <label>Localidad</label>
+        <input type="text" id="localidad" placeholder="Ej: Palermo, CABA">
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Tipo de cliente</label>
+        <select id="tipoCliente">
+          <option value="">Seleccionar...</option>
+          <option>Particular / Hogar</option>
+          <option>Comercio / Empresa</option>
+          <option>Consorcio / Edificio</option>
+          <option>Industria / Depósito</option>
+          <option>Institución pública</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>¿Con qué urgencia?</label>
+        <select id="urgencia">
+          <option value="">Seleccionar...</option>
+          <option>Ya, lo antes posible</option>
+          <option>Esta semana</option>
+          <option>El próximo mes</option>
+          <option>Solo cotizar por ahora</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row full">
+      <div class="form-group">
+        <label>Comentarios adicionales</label>
+        <textarea id="comentarios" placeholder="Contanos más sobre tu necesidad, el espacio a proteger, si tenés equipos para recargar, etc."></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUMMARY -->
+  <div class="summary-panel" id="summaryPanel">
+    <div class="summary-title">🧯 Resumen de pedido</div>
+    <ul class="summary-items" id="summaryItems">
+      <li class="summary-item"><span class="label">Ningún producto seleccionado aún</span></li>
+    </ul>
+  </div>
+
+  <button class="cta-btn" onclick="submitQuote()">
+    🚀 PEDIR PRESUPUESTO AHORA
+  </button>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p style="margin-bottom:8px">🔥 MATAFUEGOS EL VIEJO — MATAFUEGOS & SEGURIDAD</p>
+  <p>AV. SAN MARTÍN Y PRIMERA JUNTA &nbsp;·&nbsp; <a href="tel:3756590504">375 659-0504</a></p>
+  <p style="margin-top:8px; opacity:.5">© 2025 Matafuego El Viejo. Todos los precios son orientativos.</p>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<button class="wa-float" onclick="openWhatsApp()">
+  <span class="wa-icon">💬</span>
+  Consultanos por WhatsApp
+</button>
+
+<!-- SUCCESS MODAL -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <span class="modal-icon">✅</span>
+    <h2>¡PRESUPUESTO ENVIADO!</h2>
+    <p>Recibimos tu solicitud. Un asesor te va a contactar en menos de 2 horas hábiles por WhatsApp o email para confirmar disponibilidad, costos de envío y coordinar la entrega.</p>
+    <p style="margin-top: -8px"><strong>¡No hace falta que vengas!</strong> Nosotros llegamos a vos. 🚚</p>
+    <button class="modal-close" onclick="closeModal()">Cerrar</button>
+  </div>
+</div>
+
+<script>
+  const selectedProducts = {};
+  const productData = {
+    '1': { name: 'Matafuego 1 kg (nuevo)', price: 50000 },
+    '2': { name: 'Matafuego 2,5 kg (nuevo)', price: 110000 },
+    '3': { name: 'Matafuego 5 kg (nuevo)', price: 150000 },
+    '4': { name: 'Matafuego 10 kg (nuevo)', price: 220000 },
+    '5': { name: 'Recarga 1 kg', price: 20000 },
+    '6': { name: 'Recarga 2,5 kg', price: 30000 },
+    '7': { name: 'Recarga 5 kg', price: 35000 },
+    '8': { name: 'Recarga 10 kg', price: 40000 },
+  };
+
+  function toggleProduct(card) {
+    const id = card.dataset.id;
+    if (selectedProducts[id]) {
+      delete selectedProducts[id];
+      card.classList.remove('selected');
+    } else {
+      const qty = parseInt(card.querySelector('.qty-num').textContent);
+      selectedProducts[id] = { ...productData[id], qty };
+      card.classList.add('selected');
+    }
+    updateSummary();
+  }
+
+  function changeQty(e, btn, delta) {
+    e.stopPropagation();
+    const card = btn.closest('.product-card');
+    const qtyEl = card.querySelector('.qty-num');
+    let q = parseInt(qtyEl.textContent) + delta;
+    if (q < 1) q = 1;
+    if (q > 50) q = 50;
+    qtyEl.textContent = q;
+    const id = card.dataset.id;
+    if (selectedProducts[id]) {
+      selectedProducts[id].qty = q;
+      updateSummary();
+    }
+  }
+
+  function updateSummary() {
+    const ul = document.getElementById('summaryItems');
+    const ids = Object.keys(selectedProducts);
+    if (ids.length === 0) {
+      ul.innerHTML = '<li class="summary-item"><span class="label">Ningún producto seleccionado aún</span></li>';
+      return;
+    }
+    let total = 0;
+    let html = '';
+    ids.forEach(id => {
+      const p = selectedProducts[id];
+      const sub = p.price * p.qty;
+      total += sub;
+      html += `<li class="summary-item"><span class="label">${p.name} × ${p.qty}</span><span class="val">$${sub.toLocaleString('es-AR')}</span></li>`;
+    });
+
+    const serviceEl = document.querySelector('#deliveryGrid .selected');
+    if (serviceEl) {
+      html += `<li class="summary-item"><span class="label">Entrega: ${serviceEl.querySelector('.service-name').textContent}</span><span class="val">A confirmar</span></li>`;
+    }
+
+    const payEl = document.querySelector('#paymentGrid .selected');
+    if (payEl) {
+      html += `<li class="summary-item"><span class="label">Pago: ${payEl.querySelector('.payment-name').textContent}</span><span class="val">${payEl.querySelector('.payment-sub').textContent}</span></li>`;
+    }
+
+    html += `<li class="summary-item total"><span class="label">TOTAL ESTIMADO</span><span class="val">$${total.toLocaleString('es-AR')}</span></li>`;
+    ul.innerHTML = html;
+  }
+
+  function selectService(el) {
+    document.querySelectorAll('#deliveryGrid .service-item').forEach(i => i.classList.remove('selected'));
+    el.classList.add('selected');
+    updateSummary();
+  }
+
+  function selectPayment(el) {
+    document.querySelectorAll('#paymentGrid .payment-card').forEach(i => i.classList.remove('selected'));
+    el.classList.add('selected');
+    updateSummary();
+  }
+
+  function submitQuote() {
+    const nombre = document.getElementById('nombre').value.trim();
+    const telefono = document.getElementById('telefono').value.trim();
+
+    if (!nombre || !telefono) {
+      alert('Por favor completá al menos el nombre y teléfono.');
+      return;
+    }
+
+    document.getElementById('modal').classList.add('active');
+  }
+
+  function closeModal() {
+    document.getElementById('modal').classList.remove('active');
+    // Reset form
+    document.querySelectorAll('input, textarea, select').forEach(el => el.value = '');
+    Object.keys(selectedProducts).forEach(k => delete selectedProducts[k]);
+    document.querySelectorAll('.product-card').forEach(c => c.classList.remove('selected'));
+    document.querySelectorAll('.qty-num').forEach(n => n.textContent = '1');
+    updateSummary();
+  }
+
+  function openWhatsApp() {
+    const msg = encodeURIComponent('Hola! Quisiera pedir un presupuesto de matafuegos. ¿Tienen delivery?');
+    window.open(`https://wa.me/543756590504?text=${msg}`, '_blank');
+  }
+
+  // Init
+  updateSummary();
+</script>
+</body>
+</html>
